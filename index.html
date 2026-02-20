@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Automated Documentary Creator</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>🎬 Automated Documentary Creator</h1>
+        <p class="subtitle">Transform articles into narrated documentary videos</p>
+      </header>
+
+      <main>
+        <section class="input-section">
+          <h2>Step 1: Paste Your Article</h2>
+          <textarea
+            id="articleInput"
+            placeholder="Paste your article text here (minimum 300 characters)...&#10;&#10;Example: Climate change is one of the most pressing issues of our time. Rising global temperatures are causing unprecedented changes in weather patterns..."
+            rows="10"
+          ></textarea>
+          <div class="char-count">
+            <span id="charCount">0</span> characters (minimum 300 required)
+          </div>
+        </section>
+
+        <section class="controls-section">
+          <h2>Step 2: Configure & Generate</h2>
+
+          <div class="control-group">
+            <label for="voiceSpeed">Voice Speed:</label>
+            <input
+              type="range"
+              id="voiceSpeed"
+              min="0.5"
+              max="2"
+              step="0.1"
+              value="1"
+            />
+            <span id="voiceSpeedValue">1.0x</span>
+          </div>
+
+          <div class="button-group">
+            <button id="generateBtn" class="btn btn-primary">
+              Generate Documentary
+            </button>
+            <button id="playBtn" class="btn btn-secondary" disabled>
+              Play Preview
+            </button>
+            <button id="recordBtn" class="btn btn-success" disabled>
+              Record & Download
+            </button>
+            <button id="resetBtn" class="btn btn-danger">
+              Reset
+            </button>
+          </div>
+
+          <div id="progressBar" class="progress-bar hidden">
+            <div class="progress-fill"></div>
+            <span class="progress-text">Generating scenes...</span>
+          </div>
+
+          <div id="errorMessage" class="error-message hidden"></div>
+          <div id="successMessage" class="success-message hidden"></div>
+        </section>
+
+        <section class="preview-section">
+          <h2>Step 3: Preview & Download</h2>
+          <div id="previewContainer" class="preview-container">
+            <div class="placeholder">
+              Your documentary preview will appear here
+            </div>
+          </div>
+          <div id="sceneInfo" class="scene-info hidden">
+            Scene <span id="currentScene">1</span> of <span id="totalScenes">0</span>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <p>Built with Web Speech API & MediaRecorder API | No backend required</p>
+      </footer>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
